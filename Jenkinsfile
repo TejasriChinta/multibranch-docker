@@ -24,6 +24,7 @@ pipeline {
         
         stage ("Deploy") {
             steps {
+                sh 'docker rm -f movie-app || true'
                 sh 'docker run -itd --name movie-app -p 3333:80 tejasri9/paytm:movie'
             }
         }
